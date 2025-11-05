@@ -2,6 +2,18 @@
 Sistema de Gestión de Recursos
 """
 
+# Aseguramos que la salida estándar use UTF-8 para evitar errores de codificación
+# en consolas Windows que usan cp1252 por defecto (previene UnicodeEncodeError
+# al imprimir caracteres como emojis, BOMs u otros símbolos Unicode).
+import sys
+try:
+    # Python 3.7+ tiene reconfigure
+    sys.stdout.reconfigure(encoding='utf-8')
+except AttributeError:
+    # Fallback para versiones anteriores
+    import io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
 class Recurso:
  
   
